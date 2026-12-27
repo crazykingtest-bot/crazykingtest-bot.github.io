@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Size Calculator: Pixels to Inches, cm &amp; Photo Crop | Mint Print</title>
+<meta name="description" content="How large can you print a photo? Check 24 frame sizes or your own. Compare effective PPI, pixels cropped on each edge and white borders. No upload or sign-up.">
+<link rel="canonical" href="https://crazykingtest-bot.github.io/print-size-calculator/">
+<meta property="og:title" content="How big can I print my photo?">
+<meta property="og:description" content="Enter two pixel dimensions. Compare print resolution, centred crops and white margins on 24 paper and frame sizes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crazykingtest-bot.github.io/print-size-calculator/">
+<meta name="theme-color" content="#f8f7f1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<style>
+:root{color-scheme:light;--paper:#f8f7f1;--ink:#162f2b;--green:#124f42;--mint:#e4f2e8;--muted:#536660;--line:#d3ddd5;--rust:#904020;--white:#fffefa;--r:15px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+[hidden]{display:none!important}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;background:white;border:1px solid #91a59c;border-radius:8px;padding:8px 11px;min-height:44px}
+select,button,summary{cursor:pointer}
+button,summary{font-weight:650}
+button:hover{background:#f2f6ee}
+input,select,textarea{width:100%;margin-top:5px;display:block;min-width:0;font-size:16px;font-variant-numeric:tabular-nums}
+input{font-size:19px;font-weight:600}
+label{display:block;min-width:0;font-size:14px;font-weight:550}
+label span{font-weight:400;color:var(--muted)}
+input[aria-invalid=true]{border:2px solid var(--rust)}
+:focus-visible{outline:3px solid #bd592a;outline-offset:3px}
+#results:focus{outline-offset:6px}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{display:block;padding:12px;text-align:center}
+.wide{width:min(1100px,92%);margin:auto}
+header,footer,.line,.actions,nav,.brand,.jump{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-size:20px;font-weight:750;text-decoration:none;letter-spacing:-.035em;gap:9px}
+nav{gap:24px;font-size:14px;font-weight:600}
+.intro{margin:36px 0 26px}
+h1,h2,h3,p{margin:0}
+h1,#max{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,54px);font-weight:500;letter-spacing:-.045em;line-height:1.12}
+.intro p{margin-top:10px;color:#405751;font-size:17px}
+h2{font-size:22px;letter-spacing:-.035em;line-height:1.25}
+h3{font-size:17px;line-height:1.3}
+h3 span,#target,.sub,.explain,.help,.legend,#rowsNote,footer{color:var(--muted);font-weight:400}
+.desk{display:grid;grid-template-columns:minmax(318px,35fr) minmax(0,65fr);gap:22px;align-items:start}
+.inputs,#results,#sizes,#waiting{border-radius:var(--r);background:var(--white);border:1px solid var(--line);box-shadow:0 3px 5px #14302a04;min-width:0}
+.inputs{padding:17px 24px 23px}
+.inputs h2{font-size:18px}
+.plain{min-height:42px;padding:4px 0;border:0;background:none;font-size:13px;color:var(--green);text-decoration:underline;text-underline-offset:.24em}
+.plain:hover{background:transparent;color:var(--rust)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);align-items:end;gap:8px;margin-top:8px}
+.pair>b{align-self:end;line-height:48px;color:var(--muted);text-align:center;font-weight:400}
+.help{font-size:13px;gap:5px}
+hr{border:0;border-top:1px solid var(--line);margin:9px 0 12px}
+.prefs{margin-top:14px;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:12px}
+.size{margin-top:4px}
+.jump{font-size:15px;font-weight:650;margin-top:24px;border-top:1px solid var(--line);padding-top:14px;min-height:44px;text-decoration:none}
+.jump span{font-size:20px}
+.jump:hover{text-decoration:underline}
+#inputError{border-left:3px solid var(--rust);padding:6px 10px;margin-top:15px;background:#fff1e4;color:#773212;font-size:14px}
+#waiting{padding:50px 25px;color:var(--muted);text-align:center}
+#results,#planner,#sizes{scroll-margin-top:14px}
+.ribbon{border-radius:14px 14px 0 0;background:#123f36;color:#fffef7;padding:20px 26px 19px;position:relative}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:#c7e9d2}
+#max{font-size:clamp(30px,4vw,42px);margin:5px 0;overflow-wrap:anywhere}
+#other{font-size:14px;color:#d3ece1}
+.ruler{position:absolute;right:20px;top:0;color:#a3cbb9;opacity:.6}
+.paper{padding:20px 25px 23px}
+.frameTitle{flex-wrap:wrap;gap:5px 12px;margin-bottom:14px}
+.frameTitle h2{font-size:20px}
+#target{font-size:13px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.option{border-radius:10px;background:#f6f6ef;border:1px solid #e1e7df;padding:13px 15px 15px;overflow-wrap:anywhere;text-align:center}
+.art{margin:6px 0;display:flex;align-items:center;justify-content:center;border-radius:6px;background:radial-gradient(#cdd8cf .7px,transparent .9px) 0 0 / 11px 11px}
+.art svg{width:100%;height:137px;display:block}
+.density{font-size:21px;font-weight:675;line-height:1.25;letter-spacing:-.03em}
+.badge{margin:5px auto 0;font-size:12px;line-height:1.25;padding:5px 9px;border-radius:5px;background:#d9ebdf;color:#164939;display:inline-block;font-weight:650}
+.badge.low{background:#ffead8;color:#773212}
+.measure{font-size:15px;margin:10px 0 2px;font-weight:650;line-height:1.35}
+.explain,.legend,.sub,#rowsNote,#copyStatus{font-size:13.5px;line-height:1.5}
+.legend{margin:10px 0 14px;text-align:center;font-size:12.5px}
+#advice{font-size:15px;border-left:3px solid #578774;background:#eaf3ed;padding:11px 14px}
+.actions{margin-top:16px;justify-content:start;flex-wrap:wrap;gap:10px}
+.actions button{font-size:14px;color:var(--green);padding-inline:16px}
+#copy{background:var(--green);color:white;border-color:var(--green)}
+#copy:hover{background:#0d3e32}
+#copyStatus:not(:empty),#manual{display:block;margin-top:12px}
+#sizes{margin-top:28px;padding:22px 26px 24px}
+.chartHead{flex-wrap:wrap}
+.chartHead label{display:flex;align-items:center;gap:10px}
+.chartHead select{margin:0;font-size:14px;width:auto;max-width:100%}
+#best{margin:10px 0 4px;font-size:16px;font-weight:600;color:var(--green)}
+table{width:100%;border-collapse:collapse;text-align:right;margin:16px 0 12px;font-size:15px}
+thead{background:#eff3ed}
+th,td{padding:5px 13px;border-bottom:1px solid #dde5dd}
+th{font-size:13px;text-align:right;line-height:1.3}
+thead th{padding-block:12px}
+th:first-child{text-align:left}
+td.low{color:var(--rust)}
+tbody tr.selected{background:var(--mint)}
+tbody tr:hover{background:#f0f6f0}
+tbody th button{display:inline-block;text-align:left;background:none;border:0;border-radius:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--green);font-size:15px}
+td .tick{font-size:13px;color:var(--green);margin-right:4px;font-weight:bold}
+.learn{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start;margin:46px 0}
+.learn p{margin:11px 0 18px}
+.learn details{border-top:1px solid var(--line);padding:13px 0}
+.learn details p{margin:10px 0 0;font-size:15px;color:#354d47}
+.tips{background:#eceee5;border-radius:var(--r);padding:24px}.tips ol{padding-left:21px;margin:14px 0}.tips li{margin-bottom:12px}
+.tips a{font-weight:650}
+.converted{display:block;font-weight:400;color:var(--muted);padding-bottom:4px;font-size:12px}
+#next{background:#e9eee4;padding:18px 22px;border-radius:var(--r);font-size:14px;line-height:1.42;min-width:0}
+#next h2{font-size:18px}#next p{margin:7px 0 9px}#next summary{font-size:13px}
+#offers a{display:block;font-weight:680;padding:11px 0 3px;line-height:1.45}
+#offers span{display:block;font-size:13px;line-height:1.4;color:#485b50}
+@media(min-width:761px){
+ #planner{grid-column:1;grid-row:1}#next{grid-column:1;grid-row:2}
+ #results,#waiting{grid-column:2;grid-row:1/3}
+}
+footer{border-top:1px solid var(--line);padding:23px 0 38px;font-size:13px;flex-wrap:wrap}
+#printOnly{display:none}
+@media(max-width:920px){
+ .desk{gap:14px;grid-template-columns:minmax(300px,37fr) minmax(0,63fr)}
+ .wide{width:95%}.ruler{display:none}.paper,.ribbon,.inputs{padding:16px}
+ .option{padding:12px 9px}.compare{gap:10px}.learn{gap:20px}
+}
+@media(max-width:760px){
+ .wide{width:min(94%,590px)}header{height:61px}.brand{font-size:17px;gap:6px}.brand svg{width:25px}
+ nav{font-size:13px;gap:14px}.intro{margin:22px 0 18px}.intro p{font-size:15px;margin-top:7px}
+ .desk,.learn{grid-template-columns:100%}
+ .inputs{padding:8px 16px 13px}.inputs .line h2{font-size:17px}.pair{margin-top:3px}.prefs{margin-top:12px}
+ .help{font-size:12.5px}.plain{min-height:38px}hr{margin:3px 0 5px}
+ .jump{margin-top:13px;padding-top:7px;min-height:40px}.ribbon{padding:16px 18px}
+ .art svg{height:119px}#sizes{padding:17px 14px;margin-top:16px}.learn{margin:28px 0}
+ .chartHead label{width:100%}.chartHead select{flex:1;min-width:0}
+ th,td{padding-inline:7px}table,tbody th button{font-size:14px}
+ .tips,#next{padding:17px}footer{gap:6px}
+}
+@media(max-width:470px){
+ .paper{padding:14px 12px 16px}.frameTitle h2{font-size:18px}.frameTitle{display:block}.compare{gap:8px}
+ .option{padding:12px 6px}.option h3{font-size:15px}.option h3 span{font-size:13px}
+ .density{font-size:19px}.badge{font-size:11.5px;padding:5px 7px}.measure{font-size:14px}.explain{font-size:13px}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{padding:7px;font-size:13px}
+ .legend{font-size:12px}#sizes{padding-inline:11px}th,td{padding-inline:4px}
+ th,table,tbody th button{font-size:12.5px}tbody th{width:37%}td .tick{font-size:11px;margin-right:1px}
+ table{table-layout:fixed}td,th{overflow-wrap:anywhere}
+ .unitLabel{white-space:nowrap}
+}
+@media(max-width:355px){
+ nav{gap:9px;font-size:12px}.brand{font-size:15px}.brand svg{width:20px}
+ .ribbon{padding:14px}.eyebrow{font-size:10px}.prefs{gap:7px}.prefs select{font-size:14px;padding-inline:6px}
+ .option h3 span{display:block}.help{font-size:12px}.art svg{height:100px}
+ th,table,tbody th button{font-size:11.5px}th,td{padding-inline:2px}.frameTitle h2{font-size:17px}
+}
+@page{margin:14mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;color:#122d25;font-size:11pt}.wide{width:100%}
+ header.wide,.intro,.inputs,.learn,#next,footer.wide,.actions,.skip,.sr,#copyStatus,#manual,#sizes,#waiting,.ruler{display:none!important}
+ .desk{display:block}#results{box-shadow:none;break-inside:avoid}
+ .ribbon{background:#ebf2ed;color:#143b32;padding:12px 19px}.eyebrow,#other{color:#214f42}
+ .paper{padding:15px 19px}.art svg{height:125px}#max{font-size:28px}
+ .compare{gap:12px}.option{padding:9px}
+ #printOnly{display:block;margin-top:18px}#printOnly p{margin:6px 0}
+}
+</style>
+</head>
+<body>
+<a href="#planner" class="skip">Skip to inputs</a>
+<header class="wide">
+  <a class="brand" href="../" aria-label="Mint Print – wall art size guide"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M1 9V1h8M21 1h8v8M29 21v8h-8M9 29H1v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 23 13 9l5 9 3-5 5 10Z" fill="currentColor"/><circle cx="21" cy="8" r="3" fill="#c15729"/></svg> Mint Print</a>
+  <nav aria-label="Resources"><a href="../">Size guide</a><a href="../#charts">PDF charts</a></nav>
+</header>
+<main class="wide">
+  <div class="intro">
+    <h1>Print size calculator</h1>
+    <p>How large can you print your photo? Check the crop, pixel density and borders before you order.</p>
+  </div>
+  <noscript><p class="note">Turn on JavaScript for live calculations, or use the <a href="../">print size tables</a>. No photo is required.</p></noscript>
+  <div id="app" hidden>
+  <div class="desk">
+    <section class="inputs" id="planner" aria-label="Enter your print details">
+      <div class="line"><h2>Your image</h2><button class="plain" type="button" id="reset">Reset example</button></div>
+      <div class="pair">
+        <label>Width <span>(px)</span><input type="text" autocomplete="off" inputmode="numeric" id="pxw" maxlength="8" value="2400" aria-describedby="inputError"></label>
+        <b aria-hidden="true">×</b>
+        <label>Height <span>(px)</span><input type="text" autocomplete="off" inputmode="numeric" id="pxh" maxlength="8" value="3600" aria-describedby="inputError"></label>
+      </div>
+      <div class="line help"><span>Numbers only. No file upload.</span><button type="button" id="swap" class="plain" aria-label="Swap image width and height">Swap</button></div>
+      <hr>
+      <div class="line"><h2>Frame or paper</h2><button type="button" class="plain" id="rotate">Turn frame</button></div>
+      <label class="size">Print size<select id="preset"></select></label>
+      <div class="pair" id="custom" hidden>
+        <label>Width <span class="unitLabel">(in)</span><input type="text" inputmode="decimal" autocomplete="off" id="fw" maxlength="14" aria-describedby="inputError"></label>
+        <b aria-hidden="true">×</b>
+        <label>Height <span class="unitLabel">(in)</span><input type="text" inputmode="decimal" autocomplete="off" id="fh" maxlength="14" aria-describedby="inputError"></label>
+      </div>
+      <div class="pair prefs">
+        <label>Display units<select id="unit"><option value="in">Inches</option><option value="cm">Centimetres</option><option value="mm">Millimetres</option></select></label>
+        <label>Target PPI<select id="goal"><option>150</option><option>200</option><option>240</option><option selected>300</option><option>360</option><option>600</option></select></label>
+      </div>
+      <p id="inputError" role="alert" hidden></p>
+      <a class="jump" href="#sizes">Compare all 24 sizes <span aria-hidden="true">↓</span></a>
+    </section>
+    <section id="results" aria-label="Your results" tabindex="-1">
+      <div class="ribbon">
+        <div class="eyebrow" id="eyebrow"></div><p id="max"></p><div id="other"></div>
+        <svg class="ruler" width="113" height="50" viewBox="0 0 113 50" aria-hidden="true"><path d="M1 0v23m10-23v10m10-10v10m10-10v10m10-10v10m10-10v23m10-23v10m10-10v10m10-10v10m10-10v10m10-10v23m10-23v10" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+      </div>
+      <div class="paper">
+        <div class="line frameTitle"><h2 id="frame"></h2><span id="target"></span></div>
+        <div class="compare">
+          <section class="option"><h3>Fill <span>· crop</span></h3>
+            <div class="art" id="artFill" aria-hidden="true"></div>
+            <p class="density" id="fillPpi"></p><p class="badge" id="fillStatus"></p>
+            <p class="measure" id="cut"></p><p class="explain" id="cutDetail"></p>
+          </section>
+          <section class="option"><h3>Fit <span>· keep all</span></h3>
+            <div class="art" id="artFit" aria-hidden="true"></div>
+            <p class="density" id="fitPpi"></p><p class="badge" id="fitStatus"></p>
+            <p class="measure" id="border"></p><p class="explain" id="borderDetail"></p>
+          </section>
+        </div>
+        <p class="legend">Sample diagram, not your photo. Hatching shows the cut; white shows the border.</p>
+        <p id="advice"></p>
+        <div class="actions"><button type="button" id="copy">Copy print notes</button><button type="button" id="print">Print / Save PDF</button></div>
+        <p role="status" id="copyStatus"></p>
+        <label id="manual" hidden>Copy these notes manually<textarea rows="7" readonly></textarea></label>
+      </div>
+    </section>
+    <aside id="next">
+      <h2>Check the actual image</h2>
+      <p id="scope"></p>
+      <details id="tools"><summary>Our offline tools for five sizes</summary>
+        <p>Desktop Chrome · JPG or PNG · up to 30 MB and 32 MP per file. Frames follow the photo’s orientation (square images use portrait).</p>
+        <p>8 × 12, 9 × 12, 8 × 10, 11 × 14 inches and A4. Resolution: 150, 200, 300 PPI.</p>
+      </details>
+      <div id="offers">
+        <a href="https://crazyking16.gumroad.com/l/ryjke?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=mint_print_calculator&amp;utm_content=calculator_free">Free crop preview →</a>
+        <span>Mint Print Check · enter 0 on Gumroad.</span>
+        <a href="https://crazyking16.gumroad.com/l/ybzgoh?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=mint_print_calculator&amp;utm_content=calculator_paid">Batch JPEG export · US$4.99 →</a>
+        <span>Mint Print · one-time purchase, up to five designs per batch.</span>
+      </div>
+    </aside>
+    <div id="waiting" hidden>Enter valid dimensions to see your print options.</div>
+  </div>
+  <div id="live" role="status" aria-atomic="true" class="sr"></div>
+  <section id="sizes" aria-labelledby="sizesTitle">
+    <div class="line chartHead"><h2 id="sizesTitle">Compare 24 print sizes</h2>
+      <label>Show<select id="filter"><option value="all">All sizes</option><option value="pass">Fill meets target</option><option value="gentle">Fill meets target · ≤5% crop</option><option value="perfect">Fill meets target · no crop</option></select></label>
+    </div>
+    <p id="best"></p>
+    <p class="sub" id="tableHint">Largest paper area first. Presets keep their standard names; conversions use your selected units. Choose a size to see its edges. Crop is the total removed across both edges.</p>
+    <table aria-describedby="tableHint">
+      <thead><tr><th scope="col">Frame</th><th scope="col">Fill PPI</th><th scope="col">Crop</th><th scope="col">Fit PPI</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <p id="rowsNote"></p>
+  </section>
+  </div>
+  <div id="printOnly" hidden>
+    <h2>Print notes</h2>
+    <p id="printSource"></p>
+    <p id="printBrief"></p>
+    <p>Measurements only, not a print file. Confirm the paper, bleed and printable area with your lab.</p>
+    <p>Mint Print · crazykingtest-bot.github.io/print-size-calculator/</p>
+  </div>
+  <div class="learn">
+    <section>
+      <h2>How to read the numbers</h2>
+      <p>Use your photo’s actual width and height in pixels, not its file size in MB. Find them in your photo’s Info or Properties panel. Choose the paper size in the same orientation as your image, or turn the frame to compare.</p>
+      <details open><summary>How big can I print 2400 × 3600 pixels?</summary>
+        <p>At 300 pixels per inch (PPI), divide each dimension by 300. That gives <strong>8 × 12 inches</strong> (20.32 × 30.48 cm) without cropping. At 200 PPI the same photo prints at 12 × 18 inches.</p></details>
+      <details><summary>Why does an 8 × 10 crop my photo?</summary>
+        <p>A 2:3 photo is taller than a 4:5 frame. To fill 8 × 10 inches, a 2400 × 3600 image loses 300 pixels at the top and 300 at the bottom in a centred crop. To fit the whole image instead, it prints about 6.67 × 10 inches with a 0.67-inch border on each side.</p></details>
+      <details><summary>How are PPI and crop calculated?</summary>
+        <p>Divide pixel width by frame width in inches and repeat for height. Fill uses the smaller PPI, Fit the larger. The fraction lost on a centred fill is one minus the smaller PPI divided by the larger. We compare pixels with each target dimension rounded to the nearest pixel and show rounded measurements. PPI measures image resolution; a printer’s ink dots (DPI) are different.</p></details>
+      <details><summary>Does 300 PPI guarantee a sharp print?</summary>
+        <p>No. Changing a resolution label adds no detail. Sharpness also depends on focus, material and viewing distance. Use the target your lab recommends. These estimates exclude bleed, mats and printer margins. Request a proof for critical work.</p></details>
+    </section>
+    <section class="tips">
+      <h2>Before you send it to the lab</h2>
+      <ol>
+        <li><strong>Check the visible opening.</strong> A mat can cover the edges of a print even when the photo and paper match. Enter the opening as a custom size to check its shape.</li>
+        <li><strong>Check what the lab will trim.</strong> If you built a white border into the file, ask for the whole file to be printed without automatic cropping.</li>
+        <li><strong>Keep a copy of the specifications.</strong> Use Print / Save PDF to take a one-page comparison with you. It contains dimensions and a sample diagram, not your photo.</li>
+      </ol>
+      <a href="../#charts">Get the printable size chart →</a>
+    </section>
+  </div>
+</main>
+<footer class="wide"><a href="../">Wall art print size guide</a><span>Free calculator · No photo uploads · Made with AI assistance</span></footer>
+<script>
+'use strict';
+// Native paper dimensions. Inch and metric entries also match the printable size guide.
+const FRAMES = [
+  ['2:3',4,6],['2:3',8,12],['2:3',12,18],['2:3',16,24],['2:3',20,30],['2:3',24,36],
+  ['3:4',9,12],['3:4',12,16],['3:4',18,24],['3:4',30,40,'cm'],
+  ['4:5',8,10],['4:5',16,20],['4:5',40,50,'cm'],['5:7',5,7],['5:7',50,70,'cm'],
+  ['11:14',11,14],['11:14',22,28],['1:1',8,8],['1:1',12,12],
+  ['ISO A',148,210,'mm','A5'],['ISO A',210,297,'mm','A4'],['ISO A',297,420,'mm','A3'],
+  ['ISO A',420,594,'mm','A2'],['ISO A',594,841,'mm','A1']
+].map(([group,x,y,unit='in',name=''],i)=>({group,x,y,unit,name,id:String(i)}));
+const UNITS={in:1,cm:2.54,mm:25.4};
+function paper(f,landscape) {
+  const d=UNITS[f.unit];
+  return (landscape?[f.y,f.x]:[f.x,f.y]).map(n=>n/d);
+}
+function parseDim(str,px,unit='in'){
+  const s=str.trim().replace(',','.');
+  if(!(px?/^\d{1,7}$/:/^(?:\d{1,5}(?:\.\d{0,6})?|\.\d{1,6})$/).test(s))return null;
+  const v=Number(s)/(px?1:UNITS[unit]);
+  return v>=(px?1:0.1)-1e-12&&v<=(px?1000000:200)+1e-12?v:null;
+}
+function measure(w,h,x,y,goal){
+  if(![w,h,x,y,goal].every(v=>Number.isFinite(v)&&v>0))throw new RangeError('Positive dimensions required');
+  const xp=w/x,yp=h/y,fill=Math.min(xp,yp),fit=Math.max(xp,yp);
+  const ratio=fill/fit,exact=1-ratio<1e-12,wide=xp>yp;
+  const tw=Math.round(x*goal+1e-9),th=Math.round(y*goal+1e-9);
+  const loss=exact?0:1-ratio;
+  return {w,h,x,y,goal,tw,th,wide,fill,fit,loss,exact,
+    cut:loss*(wide?w:h)/2, margin:loss*(wide?y:x)/2,
+    fitX:w/fit,fitY:h/fit, fullX:w/goal,fullY:h/goal,
+    meetsFill:w>=tw&&h>=th,meetsFit:w>=tw||h>=th};
+}
+const byId=id=>document.getElementById(id), set=(id,value)=>{byId(id).textContent=value};
+const unit=byId('unit'), goal=byId('goal'), preset=byId('preset'), filter=byId('filter');
+const pxw=byId('pxw'), pxh=byId('pxh'), fw=byId('fw'), fh=byId('fh');
+let landscape=false,sourceWide=false,customInches=null,lastUnit='in',report='',timer=0;
+const show=(n,d=2)=>Number(n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d,useGrouping:false});
+const pair=(x,y,d=2)=>show(x,d)+' × '+show(y,d);
+const size=(x,y,u=unit.value)=>[x,y].map(v=>amt(v*UNITS[u])).join(' × ')+' '+u;
+const pct=n=>n===0?'0%':n<.0005?'<0.1%':n>=.9995?'>99.9%':show(n*100,1)+'%';
+const amt=(n,d=2)=>n>0&&n<Math.pow(10,-d)?'<'+Math.pow(10,-d):show(n,d);
+const ppi=n=>amt(n,1);
+const label=(f,turned=landscape)=>{
+  const [x,y]=turned?[f.y,f.x]:[f.x,f.y];
+  return (f.name?f.name+' · ':'')+pair(x,y)+' '+f.unit;
+};
+function menu(id){
+  preset.replaceChildren();
+  let last,group;
+  for(const f of FRAMES){
+    if(last!==f.group){
+      group=document.createElement('optgroup');group.label=last=f.group;preset.append(group);
+    }
+    group.append(new Option(label(f),f.id));
+  }
+  preset.append(new Option('Custom size…','custom'));
+  preset.value=id;
+}
+function writeCustom(dims){
+  customInches=dims;
+  [fw.value,fh.value]=dims.map(v=>show(v*UNITS[unit.value],6));
+}
+function getCustom(){
+  const d=[fw,fh].map(el=>parseDim(el.value,false,unit.value));
+  return d.includes(null)?null:d;
+}
+function svg(r,mode){
+  const fill=mode==='fill';
+  const baseRatio=fill?r.w/r.h:r.x/r.y;
+  const boxW=Math.min(178,125*baseRatio),boxH=boxW/baseRatio;
+  const bx=(204-boxW)/2,by=(145-boxH)/2;
+  const picW=fill?boxW:boxW*r.fitX/r.x,picH=fill?boxH:boxH*r.fitY/r.y;
+  const left=(204-picW)/2,top=(145-picH)/2;
+  const dx=fill&&r.wide?boxW*r.loss/2:0,dy=fill&&!r.wide?boxH*r.loss/2:0;
+  const rect=(x,y,w,h,a)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+a+'/>';
+  const cut='fill="url(#hatch)"';
+  const overlay=dx?rect(bx,by,dx,boxH,cut)+rect(bx+boxW-dx,by,dx,boxH,cut):
+    dy?rect(bx,by,boxW,dy,cut)+rect(bx,by+boxH-dy,boxW,dy,cut):'';
+  const art='<svg x="'+left+'" y="'+top+'" width="'+picW+'" height="'+picH+'" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice">'+
+    '<path fill="#f4dcb7" d="M-5000-5000h10000V5000H-5000Z"/><circle fill="#dc6838" cx="69" cy="27" r="16"/>'+
+    '<path fill="#9bb4a1" d="M-5000 60H-4Q17 56 37 28L63 60Q82 46 103 43H5000V5000H-5000Z"/>'+
+    '<path fill="#4c8574" d="M-5000 80H0Q34 95 62 59T115 56H5000V5000H-5000Z"/>'+
+    '<path fill="#164e44" d="M-5000 76H0Q30 76 57 88T109 92H5000V5000H-5000Z"/>'+
+    '<path fill="#efca89" d="M57 88q25 5 4 12t16 16l28 12v12H72q2-7-16-16t-4-20q30-10 5-16"/>'+
+    '<path d="M10 130h14" stroke="#f8eacc" stroke-width="2"/></svg>';
+  return '<svg viewBox="0 0 204 145" aria-hidden="true">'+(fill?'<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="7" height="7" fill="#ffe8d7" opacity=".78"/><path d="M0 0V7" stroke="#913716" stroke-width="2.5"/></pattern></defs>':'')+
+    rect(bx,by,boxW,boxH,'fill="white" stroke="#92a69a"')+art+overlay+
+    rect(bx+dx,by+dy,Math.max(0,boxW-dx*2),Math.max(0,boxH-dy*2),'fill="none" stroke="#16382f" stroke-width="2"')+'</svg>';
+}
+function mark(kind,v,ok){
+  set(kind+'Ppi',ppi(v)+' PPI');set(kind+'Status',ok?'Meets target':'Below target');
+  byId(kind+'Status').classList.toggle('low',!ok);
+}
+function rowValue(tr,v,ok){
+  const cell=tr.insertCell();
+  if(ok!=null){cell.className=ok?'':'low';
+    const t=document.createElement('span');t.className='tick';t.textContent=ok?'✓ ':'';t.setAttribute('aria-hidden','true');cell.append(t);
+    const reader=document.createElement('span');reader.className='sr';reader.textContent=ok?'Meets target: ':'Below target: ';cell.append(reader);
+  }
+  cell.append(document.createTextNode(v));
+}
+function buildList(w,h,g){
+  const frames=FRAMES.map(f=>({f,r:measure(w,h,...paper(f,landscape),g)})).sort((a,b)=>b.r.x*b.r.y-a.r.x*a.r.y);
+  const passes=frames.filter(o=>o.r.meetsFill), best=passes.find(o=>o.r.exact);
+  set('best',passes.length?'At '+g+' PPI, '+passes.length+' of 24 frames can be filled. '+(best?'Largest without cropping: '+label(best.f)+'.':'None of these matches your image shape exactly.'):'None of these frames can be filled at '+g+' PPI. Try a smaller custom size or check with your lab.');
+  const rows=frames.filter(({r})=>filter.value==='all'||(r.meetsFill&&(filter.value==='pass'||(filter.value==='gentle'&&r.loss<=.05+1e-12)||r.exact)));
+  const list=byId('list');list.replaceChildren();
+  for(const {f,r} of rows){
+    const tr=list.insertRow(),th=document.createElement('th'),btn=document.createElement('button');
+    th.scope='row';tr.append(th);btn.type='button';btn.textContent=label(f);btn.dataset.frame=f.id;
+    btn.setAttribute('aria-label','Compare '+label(f));th.append(btn);
+    if(f.unit!==unit.value){
+      const converted=document.createElement('span');converted.className='converted';
+      converted.textContent=size(r.x,r.y);th.append(converted);
+    }
+    if(preset.value===f.id){tr.className='selected';btn.setAttribute('aria-current','true')}
+    rowValue(tr,ppi(r.fill),r.meetsFill);rowValue(tr,pct(r.loss));rowValue(tr,ppi(r.fit),r.meetsFit);
+  }
+  set('rowsNote',rows.length?'Showing '+rows.length+' of 24. A check mark means the dimensions meet your '+g+' PPI target, rounded to the nearest pixel.':'No frames match this filter. Select All sizes to compare the alternatives.');
+}
+function render(){
+  clearTimeout(timer);report='';byId('manual').hidden=true;set('copyStatus','');
+  const w=parseDim(pxw.value,true),h=parseDim(pxh.value,true),g=Number(goal.value);
+  const custom=preset.value==='custom';
+  if(w&&h&&(w>h)!==sourceWide){sourceWide=w>h;if(!custom){landscape=sourceWide;menu(preset.value)}}
+  byId('custom').hidden=!custom;
+  for(const el of document.querySelectorAll('.unitLabel'))el.textContent='('+unit.value+')';
+  const xraw=parseDim(fw.value,false,unit.value),yraw=parseDim(fh.value,false,unit.value);
+  for(const [el,bad] of [[pxw,!w],[pxh,!h],[fw,custom&&!xraw],[fh,custom&&!yraw]])el.setAttribute('aria-invalid',String(bad));
+  const message=(!w||!h)?'Enter whole pixel dimensions from 1 to 1,000,000. Use digits only.':custom&&(!xraw||!yraw)?
+    'Each paper edge must be '+show(.1*UNITS[unit.value],4)+' to '+show(200*UNITS[unit.value])+' '+unit.value+'. Use up to six decimal places.':'';
+  set('inputError',message);byId('inputError').hidden=!message;byId('unit').disabled=!!(custom&&(!xraw||!yraw));
+  byId('results').hidden=byId('sizes').hidden=!!message;byId('waiting').hidden=!message;
+  document.querySelector('.jump').hidden=!!message;byId('printOnly').hidden=!!message;byId('next').hidden=!!message;
+  if(message){set('live','');return}
+  const f=custom?null:FRAMES[Number(preset.value)];
+  const [x,y]=custom?customInches||[xraw,yraw]:paper(f,landscape);
+  const r=measure(w,h,x,y,g),u=unit.value;
+  const cropEdges=r.wide?'left and right':'top and bottom',whiteEdges=r.wide?'top and bottom':'left and right';
+  const crop=r.exact?'No crop':pct(r.loss)+' cropped';
+  const cut=r.exact?'Your image fills the frame.':'About '+amt(r.cut,1)+' px from each edge ('+cropEdges+').';
+  const border=r.exact?'No border':amt(r.margin*UNITS[u])+' '+u+' per side';
+  const detail=r.exact?'Same image as Fill.':'White on the '+whiteEdges+'. Image: '+size(r.fitX,r.fitY)+'.';
+  const frame=(f&&f.name?f.name+' · ':'')+size(x,y);
+  const full=size(r.fullX,r.fullY);
+  set('eyebrow','Full image at '+g+' PPI · no crop');set('max',full);
+  set('other',size(r.fullX,r.fullY,u==='in'?'cm':'in')+'  /  '+pair(w,h)+' px');
+  set('frame',frame);set('target',pair(r.tw,r.th)+' px at '+g+' PPI');
+  byId('artFill').innerHTML=svg(r,'fill');byId('artFit').innerHTML=svg(r,'fit');
+  mark('fill',r.fill,r.meetsFill);mark('fit',r.fit,r.meetsFit);
+  set('cut',crop);set('cutDetail',cut);set('border',border);set('borderDetail',detail);
+  let advice=!r.meetsFit?'Both options are below target. Use a smaller frame or a higher-resolution original.':
+    !r.meetsFill?'Fit meets your target; Fill would need more pixels. Keep the border or choose a smaller frame.':
+    r.exact?'An exact shape match. You can fill this frame without cropping or adding borders.':
+    'Both options meet the target. Keep the whole image with Fit, or check the '+cropEdges+' before choosing Fill.';
+  if(w!==h&&x!==y&&(w>h)!==(x>y)&&!r.exact)advice+=' Try “Turn frame” to reduce cropping.';
+  set('advice',advice);
+  // Recommend the real software only for a supported source, physical size, PPI and orientation.
+  const supportedSize=[1,6,10,15,20].some(i=>{
+    const [a,b]=paper(FRAMES[i],w>h);
+    return Math.abs(a-x)<1e-6&&Math.abs(b-y)<1e-6;
+  });
+  const warning=w*h>32000000?'This image exceeds the 32 MP limit of our tools. Use your editor to check the crop.':
+    !supportedSize?'This frame size or orientation is not an output option in our tools. Use your editor to check the crop.':
+    ![300,200,150].includes(g)?'Our tools do not offer this PPI. Choose a supported setting or use your editor.':'';
+  byId('offers').hidden=!!warning;
+  set('scope',warning||'This frame is supported. Check the edges of your own photo offline in desktop Chrome before exporting.');
+  const source='Image: '+pair(w,h)+' px. Full image at '+g+' PPI: '+full+'.';
+  const brief='Paper: '+frame+' ('+pair(r.tw,r.th)+' px at '+g+' PPI). Centred layout; choose Fill or Fit before printing.';
+  set('printSource',source);set('printBrief',brief);
+  report=[source,brief,'Fill: '+ppi(r.fill)+' PPI. '+crop+'. '+cut,'Fit: '+ppi(r.fit)+' PPI. '+border+'. '+detail,advice,
+    'Confirm orientation, bleed and printable area with your lab.'].join('\n');
+  buildList(w,h,g);
+  timer=setTimeout(()=>set('live',full+' at '+g+' PPI. '+frame+'. Fill: '+ppi(r.fill)+' PPI, '+crop+'. Fit: '+ppi(r.fit)+' PPI, '+border+'.'),250);
+}
+function reset(){
+  pxw.value='2400';pxh.value='3600';goal.value='300';filter.value='all';
+  lastUnit=unit.value='in';landscape=sourceWide=false;menu('10');writeCustom([8,10]);render();
+}
+for(const el of [pxw,pxh])el.addEventListener('input',render);
+for(const el of [fw,fh])el.addEventListener('input',()=>{customInches=getCustom();if(customInches)landscape=customInches[0]>customInches[1];render()});
+byId('swap').onclick=()=>{[pxw.value,pxh.value]=[pxh.value,pxw.value];render()};
+byId('rotate').onclick=()=>{
+  if(preset.value==='custom'){
+    [fw.value,fh.value]=[fh.value,fw.value];
+    if(customInches)customInches.reverse();
+    landscape=customInches?customInches[0]>customInches[1]:landscape;
+  }else landscape=!landscape;
+  menu(preset.value);render();
+};
+let previous='10';
+preset.onchange=()=>{
+  if(preset.value==='custom'){
+    writeCustom(paper(FRAMES[Number(previous)],landscape));
+  }else previous=preset.value;
+  render();
+};
+unit.onchange=()=>{
+  if(preset.value==='custom'){
+    if(!customInches){unit.value=lastUnit;return}
+    writeCustom(customInches);
+  }
+  lastUnit=unit.value;render();
+};
+goal.onchange=filter.onchange=render;
+byId('list').onclick=e=>{
+  const button=e.target.closest('button[data-frame]');if(!button)return;
+  previous=preset.value=button.dataset.frame;render();
+  byId('results').focus({preventScroll:true});byId('results').scrollIntoView({block:'start'});
+};
+byId('reset').onclick=()=>{previous='10';reset()};
+byId('print').onclick=()=>{if(report)window.print()};
+byId('copy').onclick=async()=>{
+  const summary=report;if(!summary)return;
+  try{
+    await navigator.clipboard.writeText(summary);
+    if(summary===report)set('copyStatus','Print notes copied.');
+  }catch{
+    if(summary!==report)return;
+    const field=byId('manual').querySelector('textarea');field.value=summary;
+    byId('manual').hidden=false;field.focus();field.select();
+    set('copyStatus','Select and copy the notes below.');
+  }
+};
+reset();byId('app').hidden=false;
+</script>
+</body>
+</html>

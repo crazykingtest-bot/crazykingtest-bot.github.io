@@ -42,7 +42,14 @@ code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13.5px}
 .print-chart a:hover,.print-chart a:focus-visible{background:#083927;text-decoration:underline}
 .print-chart a:focus-visible{outline:3px solid #984324;outline-offset:3px}
 @media(max-width:460px){.print-chart a{flex:1 0 100%}}
-@media print{.print-chart{display:none}}
+.calculator{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;margin:18px 0;padding:16px 18px;border:1px solid #c6d3ca;border-radius:9px}
+.calculator strong{font-size:18px;line-height:1.4;color:#163f34}
+.calculator p{margin:4px 0 0;font-size:15px;line-height:1.5}
+.calculator a{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:6px;padding:8px 14px;border:1px solid #15563f;min-height:44px;flex:none;color:#15563f;text-decoration:none;font-size:15px;font-weight:650}
+.calculator a:hover,.calculator a:focus-visible{background:#15563f;color:white;text-decoration:underline}
+.calculator a:focus-visible{outline:3px solid #984324;outline-offset:3px}
+@media(max-width:635px){.calculator{display:grid}.calculator a{white-space:normal}}
+@media print{.print-chart,.calculator{display:none}}
 </style>
 </head>
 <body>
@@ -52,10 +59,16 @@ code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13.5px}
 <p class="lede">Every common wall-art print ratio, the inch sizes it covers, the pixel dimensions you need at 300&nbsp;DPI, and exactly how much of your image gets cut when you convert from one ratio to another.</p>
 <p class="meta">Last updated 26 December 2026</p>
 
-<aside class="print-chart" aria-label="Printable wall art size chart">
+<aside id="charts" class="print-chart" aria-label="Printable wall art size chart">
 <strong>Free wall art size chart (PDF)</strong>
 <p>Compare 24 frame sizes in inches, centimetres and pixels at 300 PPI. See how much a 2:3 photo loses to each crop. One page, no sign-up.</p>
 <div><a download href="wall-art-size-chart-letter.pdf">US Letter PDF</a><a download href="wall-art-size-chart-a4.pdf">A4 PDF</a></div>
+</aside>
+
+<aside class="calculator" aria-label="Interactive print calculator">
+<div><strong>How big can I print my photo?</strong>
+<p>Enter the pixel dimensions to compare 24 frames, see exactly which edges get cut and measure the white borders. No upload needed.</p></div>
+<a href="print-size-calculator/">Print size calculator <span aria-hidden="true">→</span></a>
 </aside>
 
 <p>Frames are not sold by ratio, they are sold by inches &mdash; and those inches belong to a handful of different aspect ratios. That is the whole reason a single artwork needs several exports: an 8&times;10 frame and an 8&times;12 frame are <em>not</em> the same shape, so one file cannot fill both without cropping.</p>
