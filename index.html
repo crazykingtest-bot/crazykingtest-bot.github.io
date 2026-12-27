@@ -34,6 +34,15 @@ ul{margin:0 0 14px;padding-left:22px}
 li{margin-bottom:6px}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
 code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13.5px}
+.print-chart{border:1px solid #b3cec1;border-radius:9px;padding:15px 18px;margin:20px 0;background:#f4faf6;color:#153d30}
+.print-chart strong{font-size:18px;line-height:1.4}
+.print-chart p{font-size:15px;line-height:1.5;margin:5px 0 11px}
+.print-chart div{display:flex;gap:10px;flex-wrap:wrap}
+.print-chart a{display:inline-flex;align-items:center;justify-content:center;min-width:132px;min-height:44px;border-radius:6px;padding:8px 14px;background:#15563f;color:white;text-decoration:none;font-size:15px;font-weight:600}
+.print-chart a:hover,.print-chart a:focus-visible{background:#083927;text-decoration:underline}
+.print-chart a:focus-visible{outline:3px solid #984324;outline-offset:3px}
+@media(max-width:460px){.print-chart a{flex:1 0 100%}}
+@media print{.print-chart{display:none}}
 </style>
 </head>
 <body>
@@ -42,6 +51,12 @@ code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13.5px}
 <h1>Wall Art Print Size Guide: Ratios, Inches and 300&nbsp;DPI Pixel Sizes</h1>
 <p class="lede">Every common wall-art print ratio, the inch sizes it covers, the pixel dimensions you need at 300&nbsp;DPI, and exactly how much of your image gets cut when you convert from one ratio to another.</p>
 <p class="meta">Last updated 26 December 2026</p>
+
+<aside class="print-chart" aria-label="Printable wall art size chart">
+<strong>Free wall art size chart (PDF)</strong>
+<p>Compare 24 frame sizes in inches, centimetres and pixels at 300 PPI. See how much a 2:3 photo loses to each crop. One page, no sign-up.</p>
+<div><a download href="wall-art-size-chart-letter.pdf">US Letter PDF</a><a download href="wall-art-size-chart-a4.pdf">A4 PDF</a></div>
+</aside>
 
 <p>Frames are not sold by ratio, they are sold by inches &mdash; and those inches belong to a handful of different aspect ratios. That is the whole reason a single artwork needs several exports: an 8&times;10 frame and an 8&times;12 frame are <em>not</em> the same shape, so one file cannot fill both without cropping.</p>
 
@@ -131,7 +146,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13.5px}
 
 <h3>Crop, or add margins?</h3>
 <ul>
-<li><strong>Crop</strong> keeps the print edge-to-edge, but you lose part of the image &mdash; and 16.7% off the top of a portrait can decapitate the subject.</li>
+<li><strong>Crop</strong> fills the frame. A centred crop from 2:3 to 4:5 removes 16.7% of the height in total &mdash; about 8.3% at the top and 8.3% at the bottom. Check faces and signatures before printing.</li>
 <li><strong>Add white margins</strong> (letterbox) keeps the whole composition, and happens to suit mat-board framing. Many buyers prefer it.</li>
 </ul>
 <p>Neither is universally right. What <em>is</em> universally right: look at each ratio before you publish it, rather than exporting six files blind.</p>
@@ -150,11 +165,11 @@ code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13.5px}
 <p>You can do all of this in any image editor. If you would rather not do it by hand, we built two small browser tools &mdash; <strong>they are ours, so treat this as a disclosure, not a neutral recommendation</strong>:</p>
 
 <ul>
-<li><a href="https://crazyking16.gumroad.com/l/ryjke?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=mint_size_guide&amp;utm_content=guide_free">Mint Print Check</a> &mdash; free. Shows you exactly what a given ratio crops away, before you commit.</li>
-<li><a href="https://crazyking16.gumroad.com/l/ybzgoh?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=mint_size_guide&amp;utm_content=guide_paid">Mint Print</a> &mdash; US$4.99 one-off. Batch-exports the five ratios as JPEGs.</li>
+<li><a href="https://crazyking16.gumroad.com/l/ryjke?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=mint_size_guide&amp;utm_content=guide_free">Mint Print Check</a> &mdash; free. Enter 0 on Gumroad to download the offline checker. Compare a centre crop with white margins before you export.</li>
+<li><a href="https://crazyking16.gumroad.com/l/ybzgoh?utm_source=github&amp;utm_medium=organic&amp;utm_campaign=mint_size_guide&amp;utm_content=guide_paid">Mint Print</a> &mdash; US$4.99 once. Export up to five designs per batch as JPEGs in five sizes: 8&times;12, 9&times;12, 8&times;10, 11&times;14 inches and A4.</li>
 </ul>
 
-<p>Both run entirely inside one offline browser tab: no account, no installer, no subscription, and <strong>your artwork is never uploaded to any server</strong> &mdash; which is the only reason we built them rather than using one of the free web resizers.</p>
+<p>After download, both tools run offline in desktop Chrome. No installation or subscription is needed, and <strong>your artwork is never uploaded to any server</strong> &mdash; which is the only reason we built them rather than using one of the free web resizers.</p>
 
 <footer>
 <p>Numbers on this page are plain arithmetic (inches &times; DPI) and standard ISO 216 dimensions; verify anything critical against your own print lab's specification. Page written with AI assistance. Not affiliated with Etsy, Pinterest or any frame manufacturer.</p>
